@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garri Villa - Premium Quality Cassava Products</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic components --><script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font import for better aesthetic and text consistency */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Color Palette based on images: Vibrant Green for primary actions/accents */
+        .bg-brand-primary { background-color: goldenrod; } /* Green 500 */
+        .hover\:bg-brand-primary-dark:hover { background-color: #16A34A; } /* Green 600 */
+        .text-brand-primary { color: #22C55E; } /* Green 500 */
+        .border-brand-primary { border-color: #22C55E; } /* Green 500 */
+        .text-dark-navy { color: #0f172a; } /* dark headings */
+        .bg-dark-footer { background-color: #1a1a1a; } /* Dark navy/black for footer */
+
+        /* Specific style for the hero section background to mimic the image */
+        .hero-bg {
+            background-color: #A0522D; /* Sienna - keeping the base dark hue */
+            background-image: url('gettyimages-841550878-2048x2048.jpg'); /* Placeholder for visual intent */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+            z-index: 10;
+        }
+        .hero-content {
+            z-index: 20;
+            position: relative;
+        }
+
+        /* Responsive checklist icons */
+        .product-card-feature {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem; /* text-sm */
+            color: #4b5563; /* gray-600 */
+        }
+        .product-card-feature span {
+            margin-right: 0.5rem;
+            color: #10B981; /* Green checkmark */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark-navy">
+
+    <!-- Navigation Bar --><header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <!-- Logo/Branding: Garri Villa --><div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#home" class="text-2xl font-extrabold text-brand-primary flex items-center">
+                        <img src="logoGV.jpeg" class="mr-2" style="width: 50px; height: 50px;"></img>
+                        Garri Villa
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation --><nav class="hidden md:flex space-x-10">
+                    <a href="#home" class="text-base font-medium text-gray-700 hover:text-brand-primary transition duration-150">Home</a>
+                    <a href="#products" class="text-base font-medium text-gray-700 hover:text-brand-primary transition duration-150">Products</a>
+                    <a href="#about" class="text-base font-medium text-gray-700 hover:text-brand-primary transition duration-150">About Us</a>
+                    <a href="#contact" class="text-base font-medium text-gray-700 hover:text-brand-primary transition duration-150">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button --><div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-brand-primary focus:outline-none">
+                        <span data-lucide="menu" style="width: 24px; height: 24px;"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by default) --><div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-white transition-opacity duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex justify-end mb-8">
+                <button id="close-menu-btn" class="text-gray-700 hover:text-brand-primary focus:outline-none">
+                    <span data-lucide="x" style="width: 24px; height: 24px;"></span>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-4">
+                <a href="#home" class="text-xl font-medium text-gray-800 hover:text-brand-primary p-2 rounded-lg">Home</a>
+                <a href="#products" class="text-xl font-medium text-gray-800 hover:text-brand-primary p-2 rounded-lg">Products</a>
+                <a href="#about" class="text-xl font-medium text-gray-800 hover:text-brand-primary p-2 rounded-lg">About Us</a>
+                <a href="#contact" class="text-xl font-medium text-gray-800 hover:text-brand-primary p-2 rounded-lg">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+
+    <main>
+        <!-- 1. Hero Section (Matching garri1.jpg) --><section id="home" class="hero-bg py-24 sm:py-32 flex items-center justify-center min-h-[60vh]">
+            <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">
+                    Premium Quality Garri
+                </h1>
+                <p class="mt-4 text-xl text-gray-200 max-w-2xl mx-auto">
+                    Fresh, nutritious, and traditionally processed cassava flour. From our farm to your table with guaranteed quality and purity.
+                </p>
+                <!-- Buttons matching image style: Yellow/Gold changed to Green --><div class="mt-8 flex justify-center space-x-4">
+                    <a href="#products" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-lg font-semibold rounded-xl shadow-xl text-white bg-brand-primary hover:bg-brand-primary-dark transition duration-300 transform hover:scale-105">
+                        <span data-lucide="shopping-bag" class="w-5 h-5 mr-2"></span>
+                        Shop Now
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 border border-white text-lg font-semibold rounded-xl text-white bg-transparent hover:bg-white/10 transition duration-300">
+                        <span data-lucide="mail" class="w-5 h-5 mr-2"></span>
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. All Products Section (Matching garri2.jpg and garri4.jpg with images and prices) --><section id="products" class="py-16 sm:pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-dark-navy mb-4">Our Premium Products</h2>
+                <p class="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
+                    Discover our range of high-quality garri and cassava products, carefully processed to maintain nutritional value and authentic taste.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+
+                    <!-- Product Card 1: Premium White Garri (Image/Price Card - from garri2.jpg) --><div class="bg-white rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl border border-gray-100 overflow-hidden">
+                        <div class="relative h-48 bg-gray-100 flex items-center justify-center">
+                            <img src="basin.jpeg" 
+                                 alt="Premium Garri" class="object-cover h-full w-full">
+                            <span class="absolute top-4 right-4 bg-brand-primary text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">₦12,000</span>
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-xl font-bold mb-2 text-dark-navy">Premium Garri</h3>
+                            <p class="text-sm text-gray-600">Fine quality garri, perfect for eba and other traditional dishes. Carefully processed and hygienically packaged.</p>
+                            <p class="text-sm text-gray-400 mt-2">1 Basin</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2: Yellow Garri  (Ijebu Style) (Image/Price Card - from garri2.jpg) --><div class="bg-white rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl border border-gray-100 overflow-hidden">
+                        <div class="relative h-48 bg-yellow-100 flex items-center justify-center">
+                            <img src="WhatsApp Image 2025-11-10 at 12.22.59.jpeg" 
+                                 alt="Yellow Garri " class="object-cover h-full w-full">
+                            <span class="absolute top-4 right-4 bg-brand-primary text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">₦2,500</span>
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-xl font-bold mb-2 text-dark-navy">Yellow Garri</h3>
+                            <p class="text-sm text-gray-600">High-quality garri in bulk quantities for retailers and distributors. Competitive pricing with consistent quality. </p>
+                            <p class="text-sm text-gray-400 mt-2">per 3kg Pack</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 3: Garri Flakes (Soakable) (Image/Price Card - from garri2.jpg) --><div class="bg-white rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl border border-gray-100 overflow-hidden">
+                        <div class="relative h-48 bg-gray-100 flex items-center justify-center">
+                            <img src="2.5kg.jpeg" 
+                                 alt="Garri Flakes (Soakable)" class="object-cover h-full w-full">
+                            <span class="absolute top-4 right-4 bg-brand-primary text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">₦1,500</span>
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-xl font-bold mb-2 text-dark-navy">Organic Cassava Flour</h3>
+                            <p class="text-sm text-gray-600">Pure organic cassava flour for baking and cooking. Gluten-free alternative perfect for health-conscious consumers. </p>
+                            <p class="text-sm text-gray-400 mt-2">per 2.5kg Pack</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 4: Organic Cassava Flour (Image/Price Card - from garri4.jpg) --><div class="bg-white rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl border border-gray-100 overflow-hidden">
+                        <div class="relative h-48 bg-gray-100 flex items-center justify-center">
+                            <img src="background.jpg" 
+                                 alt="Organic Cassava Flour" class="object-cover h-full w-full">
+                
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-xl font-bold mb-2 text-dark-navy"> Bulk Wholesale Garri </h3>
+                            <p class="text-sm text-gray-600"> Odual garri with rich flavor and aroma. Processed using time-tested methods for authentic taste. </p>
+                            <p class="text-sm text-gray-400 mt-2"></p>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5: Bulk Wholesale Garri (Image/Price Card - from garri4.jpg) --><div class="bg-white rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl border border-gray-100 overflow-hidden">
+                        <div class="relative h-48 bg-gray-100 flex items-center justify-center">
+                            <img src="garritray.jpeg" 
+                                 alt="Bulk Wholesale Garri" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-xl font-bold mb-2 text-dark-navy">Garri Flakes (Soakable) </h3>
+                            <p class="text-sm text-gray-600"> Special garri flakes perfect for drinking with cold water, milk, or sugar with Fish. Light, crispy, and easily digestible.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 6: Premium Gift Packs (Image/Price Card - from garri4.jpg) --><div class="bg-white rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl border border-gray-100 overflow-hidden">
+                        <div class="relative h-48 bg-gray-100 flex items-center justify-center">
+                            <img src="garriupfront.jpeg" 
+                                 alt="Premium Gift Packs" class="object-cover h-full w-full">
+                        
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-xl font-bold mb-2 text-dark-navy">Premium Gift Packs</h3>
+                            <p class="text-sm text-gray-600">Beautifully packaged garri gift sets perfect for special occasions and corporate gifts.</p>
+                            <p class="text-sm text-gray-400 mt-2"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#contact" class="inline-flex items-center justify-center px-10 py-4 mt-6 border border-transparent text-lg font-semibold rounded-xl shadow-lg text-white bg-brand-primary hover:bg-brand-primary-dark transition duration-300 transform hover:scale-[1.02]">
+                    View All Products
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. About Us / Quote Section (Matching garri5.png, garri6.png) --><section id="about" class="py-16 sm:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Left Column: Why Choose Golden Garri? --><div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-brand-primary/50">
+                        <h2 class="text-3xl font-extrabold text-dark-navy mb-8">Why Choose <span class="text-brand-primary">Garri Villa</span>?</h2>
+                        
+                        <div class="space-y-6">
+                            <!-- Feature 1 --><div class="flex items-start">
+                                <div class="p-3 mr-4 bg-green-100 rounded-lg text-brand-primary">
+                                    <span data-lucide="leaf" class="w-6 h-6"></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-1 text-dark-navy">100% Natural & Organic</h3>
+                                    <p class="text-gray-600 text-sm">Our garri is processed using traditional methods without any artificial additives or preservatives, ensuring you get pure, natural cassava flour.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Feature 2 --><div class="flex items-start">
+                                <div class="p-3 mr-4 bg-green-100 rounded-lg text-brand-primary">
+                                    <span data-lucide="shield-check" class="w-6 h-6"></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-1 text-dark-navy">Quality Guaranteed</h3>
+                                    <p class="text-gray-600 text-sm">Every batch undergoes strict quality control to ensure consistent taste, texture, and nutritional value. We stand behind our products with a satisfaction guarantee.</p>
+                                </div>
+                            </div>
+
+                            <!-- Feature 3 --><div class="flex items-start">
+                                <div class="p-3 mr-4 bg-green-100 rounded-lg text-brand-primary">
+                                    <span data-lucide="truck" class="w-6 h-6"></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-1 text-dark-navy">Fast Delivery</h3>
+                                    <p class="text-gray-600 text-sm">We offer quick and reliable delivery across Port Harcourt and nationwide shipping. Your fresh garri will reach you in perfect condition.</p>
+                                </div>
+                            </div>
+
+                            <!-- Feature 4 --><div class="flex items-start">
+                                <div class="p-3 mr-4 bg-green-100 rounded-lg text-brand-primary">
+                                    <span data-lucide="tags" class="w-6 h-6"></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-1 text-dark-navy">Competitive Pricing</h3>
+                                    <p class="text-gray-600 text-sm">Get the best value for premium quality garri. We offer wholesale discounts for bulk orders and special rates for regular customers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Get a Quote Form (Matching garri5.png, garri6.png) --><div id="contact" class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-brand-primary/50">
+                        <h2 class="text-2xl font-bold text-dark-navy mb-3">Get a Quote</h2>
+                        <p class="text-gray-600 mb-6 text-sm">Ready to order? Fill out the form below and we'll get back to you with pricing and availability.</p>
+                        
+                        <form id="quote-form" class="space-y-4" onsubmit="sendToWhatsApp(event)">
+                            <!-- Full Name --><div>
+                                <label for="quote-name" class="block text-sm font-medium text-gray-700">Full Name *</label>
+                                <input type="text" id="quote-name" name="name" placeholder="Enter your full name" required 
+                                       class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-primary focus:border-brand-primary">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Email Address --><div>
+                                    <label for="quote-email" class="block text-sm font-medium text-gray-700">Email Address *</label>
+                                    <input type="email" id="quote-email" name="email" placeholder="your@email.com" required 
+                                           class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-primary focus:border-brand-primary">
+                                </div>
+                                <!-- Phone Number --><div>
+                                    <label for="quote-phone" class="block text-sm font-medium text-gray-700">Phone Number *</label>
+                                    <input type="tel" id="quote-phone" name="phone" placeholder="+234 XXX XXXX XXXX" required 
+                                           class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-primary focus:border-brand-primary">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Product Type --><div>
+                                    <label for="quote-product" class="block text-sm font-medium text-gray-700">Product Type *</label>
+                                    <select id="quote-product" name="product" required
+                                            class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-primary focus:border-brand-primary appearance-none bg-white">
+                                        <option value="">Select product</option>
+                                        <option value="white">Premium White Garri</option>
+                                        <option value="yellow">Yellow Garri </option>
+                                        <option value="bulk">Bulk Wholesale Garri</option>
+                                    </select>
+                                </div>
+                                <!-- Quantity --><div>
+                                    <label for="quote-quantity" class="block text-sm font-medium text-gray-700">Quantity *</label>
+                                    <input type="text" id="quote-quantity" name="quantity" placeholder="e.g., 10 bags" required 
+                                           class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-primary focus:border-brand-primary">
+                                </div>
+                            </div>
+
+                            <!-- Additional Message --><div>
+                                <label for="quote-message" class="block text-sm font-medium text-gray-700">Additional Message</label>
+                                <textarea id="quote-message" name="message" rows="4" maxlength="500" placeholder="Any special requirements or questions..." 
+                                          class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-primary focus:border-brand-primary"></textarea>
+                                <p class="text-right text-xs text-gray-400 mt-1">0/500 characters</p>
+                            </div>
+                            
+                            <!-- Submit Button --><div>
+                                
+                                <button type="submit" class="w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-xl shadow-lg text-lg font-semibold text-white bg-brand-primary hover:bg-brand-primary-dark transition duration-300 transform hover:scale-[1.01]">
+                                    <span data-lucide="send" class="w-5 h-5 mr-2"></span>
+                                    Send Quote Request
+                                </button>
+                                
+                            </div>
+                        </form>
+                        
+                        <div class="mt-4 text-center">
+                            <p class="text-sm text-gray-600">Or call us directly: <a href="tel:+2349039335441" class="text-brand-primary hover:text-brand-primary-dark font-medium">+234-903-933-5441</a></p>
+                        </div>
+                        <div id="quote-form-message" class="mt-4 text-center text-sm text-green-600 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Matching garri7.png) --><footer class="bg-dark-footer text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8 mb-8">
+                
+                <!-- Col 1: Logo & Mission --><div>
+                    <div class="mb-4 text-2xl font-extrabold flex items-center text-brand-primary">
+                        <img src="logoGV-removebg-preview.png" class="mr-2"  style="width: 70px; height: 70px;"></img>
+                        Garri Villa
+                    </div>
+                    <p class="text-sm text-gray-400">Premium quality cassava flour and garri products. We provide fresh, nutritious, and traditionally processed garri for customers across Nigeria.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="https://www.facebook.com/share/1BoBedS3of/?mibextid=wwXIfr" class="text-gray-400 hover:text-white transition duration-150"><span data-lucide="facebook" class="w-5 h-5"></span></a>
+                        <a href="https://www.instagram.com/garrivillang?igsh=Y2wyc3kwMHZhcGlv" class="text-gray-400 hover:text-white transition duration-150"><span data-lucide="instagram" class="w-5 h-5"></span></a>
+                       
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links --><div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-150">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition duration-150">Products</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-150">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-150">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info --><div class="md:col-span-2">
+                    <h4 class="text-lg font-semibold mb-4 text-white">Contact Info</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <span data-lucide="map-pin" class="w-5 h-5 mr-3 text-brand-primary mt-1"></span>
+                            <span class="text-gray-400">Port Harcourt, Nigeria</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span data-lucide="phone" class="w-5 h-5 mr-3 text-brand-primary mt-1"></span>
+                            <span class="text-gray-400">+234-903-933-5441</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span data-lucide="mail" class="w-5 h-5 mr-3 text-brand-primary mt-1"></span>
+                            <span class="text-gray-400">garrivillang@gmail.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span data-lucide="clock" class="w-5 h-5 mr-3 text-brand-primary mt-1"></span>
+                            <span class="text-gray-400">Mon-Sat: 8AM-7PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright and Powered By --><div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
+                <p>© 2025 Garri Villa. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0">Powered By Garri Villa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for basic interactivity (mobile menu and form submission) -->
+   <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // 1. Mobile Menu Toggle Logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = mobileMenu.querySelectorAll('a');
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        document.body.classList.toggle('overflow-hidden');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    closeBtn.addEventListener('click', toggleMenu);
+    navLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+    // 2. Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            if (this.hash !== "") {
+                e.preventDefault();
+                document.querySelector(this.hash).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 3. Character counter for textarea
+    const messageTextarea = document.getElementById('quote-message');
+    const charCounter = document.querySelector('.text-xs.text-gray-400');
+    if (messageTextarea && charCounter) {
+        messageTextarea.addEventListener('input', () => {
+            const currentLength = messageTextarea.value.length;
+            charCounter.textContent = `${currentLength}/500 characters`;
+        });
+    }
+
+    // 4. WhatsApp form submission
+    const quoteForm = document.getElementById('quote-form');
+    const formMessage = document.getElementById('quote-form-message');
+
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+
+        // Read values from the form
+        const name = document.getElementById('quote-name').value.trim();
+        const email = document.getElementById('quote-email').value.trim();
+        const phone = document.getElementById('quote-phone').value.trim();
+        const product = document.getElementById('quote-product').value.trim();
+        const quantity = document.getElementById('quote-quantity').value.trim();
+        const message = document.getElementById('quote-message').value.trim();
+
+        // WhatsApp number in international format WITHOUT '+'
+        const whatsappNumber = "2349039335441";
+
+        // Build the message
+        const text = 
+`🛍 *New Garri Villa Order*
+👤 Name: ${name}
+📞 Phone: ${phone}
+📦 Product: ${product}
+🔢 Quantity: ${quantity}
+💬 Message: ${message}`;
+
+        // WhatsApp URL
+        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+        // Open WhatsApp in a new tab
+        window.open(whatsappURL, "_blank");
+
+        // Show success message and reset form
+        formMessage.textContent = 'Quote Request Sent! Redirected to WhatsApp.';
+        formMessage.classList.remove('hidden', 'text-red-600');
+        formMessage.classList.add('text-green-600');
+
+        setTimeout(() => {
+            quoteForm.reset();
+            formMessage.classList.add('hidden');
+        }, 5000);
+    }
+
+    // Attach the function to the form
+    quoteForm.addEventListener('submit', sendToWhatsApp);
+</script>
+</body>
+</html>
